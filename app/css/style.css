@@ -1,0 +1,294 @@
+/*
+ * 10-foot UI. Sized in rem against the viewport width so the layout holds at
+ * 1920x1080 (the Tizen default surface) and anything else the TV hands us.
+ */
+html {
+  font-size: calc(100vw / 120); /* 1rem = 16px at 1920 wide */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* True black: this is a QD-OLED, so the frame around the UI genuinely
+     disappears rather than glowing dark grey. */
+  background: #000;
+  color: #e8ecf0;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  cursor: none;
+}
+
+#stage {
+  /* ~4% inset keeps everything clear of TV overscan. */
+  padding: 2.5rem 4rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- header */
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 0.125rem solid #1c2126;
+  padding-bottom: 0.9rem;
+}
+
+.brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand .dir {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #6f7b87;
+  margin-left: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.link {
+  font-size: 1rem;
+  color: #6f7b87;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1rem;
+}
+
+#mbps {
+  font-size: 8rem;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #4fd1a5;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+
+#mbps.idle {
+  color: #3a444e;
+}
+
+.unit {
+  font-size: 1.75rem;
+  color: #6f7b87;
+  font-weight: 400;
+}
+
+.phase {
+  text-align: center;
+  font-size: 1.05rem;
+  color: #6f7b87;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  min-height: 1.4rem;
+}
+
+.phase.error {
+  color: #ff6b6b;
+}
+
+#spark {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+  margin-top: 0.75rem;
+}
+
+/* ----------------------------------------------------------------- stats */
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  border-top: 0.125rem solid #1c2126;
+  border-bottom: 0.125rem solid #1c2126;
+  padding: 0.9rem 0;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat label {
+  display: block;
+  font-size: 0.85rem;
+  color: #5b6672;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.stat span {
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- panels */
+
+.panels {
+  display: flex;
+  gap: 2rem;
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 0;
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel h2 {
+  font-size: 0.85rem;
+  color: #5b6672;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+#settings {
+  list-style: none;
+}
+
+#settings li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-radius: 0.35rem;
+  font-size: 1.3rem;
+  border: 0.125rem solid transparent;
+}
+
+#settings li .label {
+  color: #97a3af;
+}
+
+#settings li .value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#settings li .value .arrows {
+  color: #4a5560;
+  font-size: 0.95rem;
+  margin: 0 0.5rem;
+}
+
+/* Inline octet editing. The active segment is the only affordance while editing,
+   so it has to be unmistakable at viewing distance. */
+#settings li .value .seg {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+}
+
+#settings li .value .seg.active {
+  background: #4fd1a5;
+  color: #06131a;
+}
+
+#settings li .value .dot {
+  color: #4a5560;
+  padding: 0 0.05rem;
+}
+
+#settings li.editing {
+  background: #16303f;
+  border-color: #4fd1a5;
+}
+
+/* Focus must read instantly from across a room: a filled block, not a hairline. */
+.focused {
+  background: #16303f !important;
+  border-color: #4fd1a5 !important;
+}
+
+#settings.locked li {
+  opacity: 0.35;
+}
+
+#log {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #7d8a97;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  display: flex;
+  flex-direction: column-reverse; /* newest line stays visible without scripting */
+}
+
+#log div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Without this the entries are flex items in a fixed-height column: once the
+     panel fills they shrink below their line-height and the text paints over
+     itself. Clipping the overflow of the container does not help, because the
+     children are being squashed rather than overflowing. */
+  flex-shrink: 0;
+}
+
+#log div.err {
+  color: #ff6b6b;
+}
+
+#log div.ok {
+  color: #4fd1a5;
+}
+
+/* --------------------------------------------------------------- actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 0.5rem;
+}
+
+.button {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.8rem 4rem;
+  border-radius: 0.4rem;
+  background: #16202a;
+  border: 0.125rem solid #2b3540;
+  color: #e8ecf0;
+}
+
+.button.running {
+  background: #3a1420;
+  border-color: #7a2438;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #4a5560;
+  letter-spacing: 0.05em;
+}

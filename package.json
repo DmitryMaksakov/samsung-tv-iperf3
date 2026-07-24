@@ -1,0 +1,41 @@
+{
+  "name": "samsung-tv-iperf3",
+  "version": "1.0.0",
+  "description": "iperf3 network speed test for Samsung Tizen TVs — a Tizen web app that speaks the real iperf3 protocol, plus a WebSocket-to-TCP relay",
+  "keywords": [
+    "iperf3",
+    "samsung-tv",
+    "tizen",
+    "speedtest",
+    "smart-tv",
+    "network-testing",
+    "throughput",
+    "websocket",
+    "wgt"
+  ],
+  "homepage": "https://github.com/dmitry0xff/samsung-tv-iperf3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmitry0xff/samsung-tv-iperf3.git"
+  },
+  "bugs": "https://github.com/dmitry0xff/samsung-tv-iperf3/issues",
+  "license": "MIT",
+  "author": "dmitry0xff",
+  "private": true,
+  "scripts": {
+    "relay": "node relay/relay.js",
+    "test:client": "node tools/node-client-test.js",
+    "test:ids": "node tools/check-stream-ids.js",
+    "test:browser": "node tools/browser-smoke.js",
+    "build:wgt": "./tools/build-wgt.sh",
+    "build:icon": "node tools/make-icon.js",
+    "screenshot": "node tools/screenshot.js",
+    "publish:relay": "./tools/publish-relay.sh"
+  },
+  "devDependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

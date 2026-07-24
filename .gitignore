@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.wgt
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local tool state — holds machine-specific paths and addresses
+.claude/settings.local.json

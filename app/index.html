@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>iperf3 TV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <header>
+      <div class="brand">iperf3<span class="dir" id="dirLabel">SERVER &rarr; TV</span></div>
+      <div class="link" id="linkInfo"></div>
+    </header>
+
+    <section class="hero">
+      <div class="readout">
+        <span id="mbps">&mdash;</span><span class="unit">Mbit/s</span>
+      </div>
+      <div class="phase" id="phase">idle</div>
+      <canvas id="spark" width="1520" height="200"></canvas>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><label>elapsed</label><span id="statElapsed">0.0s</span></div>
+      <div class="stat"><label id="statSentLabel">received</label><span id="statSent">0 MB</span></div>
+      <div class="stat"><label>peak</label><span id="statPeak">&mdash;</span></div>
+      <div class="stat"><label>target</label><span id="statTarget">&mdash;</span></div>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <h2>Settings</h2>
+        <ul id="settings"></ul>
+      </div>
+      <div class="panel">
+        <h2>Log</h2>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <div id="startStop" class="button">START</div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </div>
+
+  <script src="js/defaults.js"></script>
+  <script src="js/iperf3-protocol.js"></script>
+  <script src="js/iperf3-session.js"></script>
+  <script src="js/tv-transport.js"></script>
+  <script src="js/iperf3-client.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: build
+
+# No linter and no test framework here — the real tests need an iperf3 server on
+# the network, so CI covers what it can without one: everything parses, and the
+# package still builds (which is also where the Chromium 85 CSS gate runs).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax-check every JS file
+        run: |
+          for f in app/js/*.js tools/*.js relay/*.js; do
+            node --check "$f" || exit 1
+          done
+
+      - name: Shell-check the build scripts
+        run: bash -n tools/*.sh relay/entrypoint.sh
+
+      - name: Build the .wgt (also runs the Chromium 85 CSS gate)
+        run: ./tools/build-wgt.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iperf3tv-wgt
+          path: dist/iperf3tv.wgt

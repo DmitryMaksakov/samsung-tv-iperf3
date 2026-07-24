@@ -1,0 +1,22 @@
+services:
+  iperf3-ws-relay:
+    # Pulled rather than built: NAS app UIs (TrueNAS, Unraid, Synology) install
+    # from YAML with no build context. Multi-arch, so amd64 and arm64 hosts both
+    # resolve automatically. Rebuild and republish with tools/publish-relay.sh.
+    image: dmitry0xff/iperf3-ws-relay:latest
+    container_name: iperf3-ws-relay
+    restart: unless-stopped
+    ports:
+      # What the TV app connects to.
+      - "5202:5202"
+      # The bundled iperf3, reachable natively. Comparing a native
+      # `iperf3 -c <host> -p 15201` against the JS client through :5202 — same
+      # server, two clients — proves the relay is not distorting results.
+      - "15201:5201"
+    environment:
+      RELAY_PORT: "5202"
+      # Point these at an external server to relay to it instead of the bundled
+      # one; the entrypoint then skips starting iperf3.
+      IPERF_HOST: "127.0.0.1"
+      IPERF_PORT: "5201"
+      IDLE_TIMEOUT_MS: "300000"

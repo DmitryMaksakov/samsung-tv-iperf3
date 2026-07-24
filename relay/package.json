@@ -1,0 +1,21 @@
+{
+  "name": "iperf3-ws-relay",
+  "version": "1.0.0",
+  "description": "WebSocket to TCP relay so a Tizen TV web app can speak the iperf3 protocol",
+  "main": "relay.js",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/dmitry0xff/samsung-tv-iperf3",
+  "scripts": {
+    "start": "node relay.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "bufferutil": "^4.0.8"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
