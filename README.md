@@ -92,9 +92,9 @@ Other options: `--port`, `--duration`, `--streams`, `--direction`.
 First put the TV in Developer Mode:
 
 1. Open **Apps** from the TV's home screen.
-2. Go to **Apps Settings** — the cog icon, reachable with the **⚙ / 123** button
+2. Go to **Apps Settings** — push  `⚙ / 123` button
    on the remote.
-3. With that panel open, type **`12345`** on the remote's number keypad. A
+3. With the numeric panel open, type `12345` and press `Done`. A
    **Developer Mode** dialog appears.
 4. Switch it **On**, and enter the **IP address of the computer you will run
    Apps2Samsung from** (see the warning below).
