@@ -89,11 +89,35 @@ Other options: `--port`, `--duration`, `--streams`, `--direction`.
 
 ### 3. Install it on the TV
 
-1. On the TV: **Apps** → press `12345` → turn **Developer Mode** on, and enter
-   your computer's IP.
-2. Restart the TV.
-3. In [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), choose
+First put the TV in Developer Mode:
+
+1. Open **Apps** from the TV's home screen.
+2. Go to **Apps Settings** — the cog icon, reachable with the **⚙ / 123** button
+   on the remote.
+3. With that panel open, type **`12345`** on the remote's number keypad. A
+   **Developer Mode** dialog appears.
+4. Switch it **On**, and enter the **IP address of the computer you will run
+   Apps2Samsung from** (see the warning below).
+5. Restart the TV.
+
+Then install:
+
+6. In [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), choose
    **Custom WGT File** and pick `dist/iperf3tv.wgt`.
+
+> [!IMPORTANT]
+> **That IP is not the relay's address.** Two different machines are involved,
+> and they only coincide if you happen to run both on one box:
+>
+> | Where you enter it | Which machine | What it is for |
+> | --- | --- | --- |
+> | TV's Developer Mode dialog | the **computer running Apps2Samsung** | authorises that computer to sideload apps onto the TV |
+> | `build-wgt.sh --host`, or the Target row in the app | the **machine running the relay** | where the TV sends its test traffic |
+>
+> Putting the relay's address in the Developer Mode dialog is the most common
+> way to get "install failed" or the TV never showing up in Apps2Samsung.
+> On macOS/Linux `ipconfig getifaddr en0` or `hostname -I` gives you the right
+> one; on Windows, `ipconfig`.
 
 Apps2Samsung re-signs the package while installing, so no certificate profile is
 required.
@@ -154,6 +178,11 @@ between the two blocks port `5202`.
 
 **"server busy", then it retries.** Normal: iperf3 refuses a new test while the
 previous one is still tearing down. The app retries by itself.
+
+**The install fails, or the TV never appears in Apps2Samsung.** Nearly always the
+wrong address in the TV's Developer Mode dialog — it wants the IP of the computer
+running Apps2Samsung, not the relay's. Re-enter it and restart the TV; both
+machines must also be on the same network segment.
 
 **The address on the TV is wrong and you want to reset it.** Rebuild with
 `./tools/build-wgt.sh --host <ip>` and reinstall. The package records which
