@@ -14,7 +14,7 @@
 
   <name>iperf3 TV</name>
   <description>Measures this TV's throughput to an iperf3 server, in either direction</description>
-  <author href="https://github.com/dmitry0xff/samsung-tv-iperf3">dmitry0xff</author>
+  <author href="https://github.com/DmitryMaksakov/samsung-tv-iperf3">dmitry0xff</author>
 
   <icon src="icon.png"/>
   <content src="index.html"/>

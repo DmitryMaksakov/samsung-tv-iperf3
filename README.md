@@ -75,7 +75,7 @@ iperf3 server you already run rather than the bundled one, set `IPERF_HOST` and
 ### 2. Build the app
 
 ```sh
-git clone https://github.com/dmitry0xff/samsung-tv-iperf3
+git clone https://github.com/DmitryMaksakov/samsung-tv-iperf3
 cd samsung-tv-iperf3
 ./tools/build-wgt.sh --host 192.168.1.50     # the machine running the relay
 ```

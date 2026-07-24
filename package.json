@@ -13,12 +13,12 @@
     "websocket",
     "wgt"
   ],
-  "homepage": "https://github.com/dmitry0xff/samsung-tv-iperf3",
+  "homepage": "https://github.com/DmitryMaksakov/samsung-tv-iperf3",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dmitry0xff/samsung-tv-iperf3.git"
+    "url": "https://github.com/DmitryMaksakov/samsung-tv-iperf3.git"
   },
-  "bugs": "https://github.com/dmitry0xff/samsung-tv-iperf3/issues",
+  "bugs": "https://github.com/DmitryMaksakov/samsung-tv-iperf3/issues",
   "license": "MIT",
   "author": "dmitry0xff",
   "private": true,
